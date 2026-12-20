@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120b2c">
+<title>Only for Anu 💗</title>
+<style>
+:root{--pink:#ff6fae;--pink2:#ffb4d2;--purple:#8b5cf6;--ink:#fff8fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 10%,#4b236b 0,transparent 32%),radial-gradient(circle at 80% 80%,#3a1c62 0,transparent 35%),linear-gradient(145deg,#090817,#1b1036 55%,#28113c);overflow-x:hidden}
+button,input{font:inherit}
+#gate{min-height:100svh;display:grid;place-items:center;padding:22px}
+.gate-card{width:min(440px,100%);text-align:center;padding:34px 24px;border:1px solid #ffffff30;border-radius:28px;background:#ffffff0d;box-shadow:0 20px 80px #0006;backdrop-filter:blur(12px)}
+.heart{font-size:38px;filter:drop-shadow(0 0 14px #ff6fae);animation:pulse 1.6s infinite}
+h1{font-size:clamp(2rem,8vw,3.3rem);margin:12px 0;color:#ffd5e6;font-weight:normal}
+.sub{color:#e8cfe0;line-height:1.6}
+.pin{display:flex;gap:10px;justify-content:center;margin:24px 0 14px}
+.pin input{width:54px;height:60px;border-radius:14px;border:1px solid #ffffff50;background:#ffffff12;color:white;text-align:center;font-size:25px;outline:none}
+.pin input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff6fae30}
+.primary{border:0;border-radius:999px;padding:13px 27px;color:#35112d;background:linear-gradient(120deg,#ffc4dc,#ff75b1);font-weight:bold;box-shadow:0 8px 24px #ff6fae45;cursor:pointer}
+#error{height:22px;color:#ffb5cb;font:14px Arial;margin-top:10px}
+.gate-countdown{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff24}
+.gate-countdown .timer{margin:16px auto 10px;gap:7px}
+.gate-countdown .timebox{padding:13px 3px;border-radius:13px}
+.gate-countdown .num{font-size:clamp(1.5rem,6vw,2.5rem)}
+.gate-countdown .unit{font-size:9px;letter-spacing:1px}
+#countdownScreen{display:none;min-height:100svh;text-align:center;padding:22px 16px;position:relative;overflow:hidden}
+.count-wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding-top:min(15vh,110px)}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#ffc4dc;font:12px Arial}
+.count-wrap h2{font-size:clamp(2.3rem,9vw,5rem);font-weight:normal;line-height:1.05;margin:18px 0 12px}
+.count-wrap p{color:#ead5e7;font-size:1.05rem}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:36px auto 20px;max-width:620px}
+.timebox{padding:18px 6px;border:1px solid #ffffff2c;border-radius:18px;background:#ffffff0d;box-shadow:inset 0 0 25px #ffffff08}
+.num{font:clamp(2rem,7vw,3.6rem) Arial;color:#fff;display:block;font-weight:200;font-variant-numeric:tabular-nums}
+.unit{font:10px Arial;letter-spacing:2px;color:#ffc1da}
+.only{font-size:13px;color:#cdbbd8;margin-top:28px;letter-spacing:1px}
+.star{position:absolute;width:3px;height:3px;background:white;border-radius:50%;box-shadow:0 0 10px white;animation:twinkle 2s infinite alternate}
+#celebration{display:none;min-height:100vh;text-align:center;padding:32px 16px 70px;position:relative;overflow:hidden}
+.hero{max-width:850px;margin:6vh auto 0;position:relative;z-index:2}
+.hero h2{font-size:clamp(3rem,12vw,6.5rem);line-height:1;margin:12px 0;color:#ffd2e4;text-shadow:0 0 28px #ff4c9d88;font-weight:normal}
+.hero p{font-size:clamp(1rem,3vw,1.25rem);color:#f3dced}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.section{max-width:760px;margin:48px auto 0;position:relative;z-index:2}
+.card{padding:26px 20px;margin:18px auto;border:1px solid #ffffff2c;border-radius:24px;background:#ffffff10;box-shadow:0 18px 60px #0003;backdrop-filter:blur(8px)}
+.card h3{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:normal;color:#ffd2e4;margin:0 0 14px}
+.cake-area{min-height:240px;display:grid;place-items:center}
+.cake{position:relative;width:190px;height:150px;margin:15px auto 0}
+.cake-top{position:absolute;top:45px;left:12px;width:166px;height:48px;border-radius:50%;background:#ffb5d0;border:5px solid #ffe0eb;z-index:2}
+.cake-body{position:absolute;top:65px;left:12px;width:166px;height:75px;border-radius:0 0 22px 22px;background:linear-gradient(90deg,#f47aa8,#ffd0df,#f47aa8);border-bottom:8px solid #d94e89}
+.icing{position:absolute;top:78px;left:20px;width:18px;height:34px;background:#fff0f5;border-radius:0 0 12px 12px;z-index:3;box-shadow:35px 0 #fff0f5,70px 0 #fff0f5,105px 0 #fff0f5}
+.candle{position:absolute;z-index:4;left:89px;top:5px;width:12px;height:48px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,#ff6fae 7px 14px)}
+.flame{position:absolute;left:86px;top:-19px;width:18px;height:27px;border-radius:60% 40% 60% 40%;background:#ffd15c;box-shadow:0 0 22px 9px #ffb52e99;transform:rotate(8deg);animation:flicker .5s infinite alternate}
+.flame.out{display:none}
+.blow{margin-top:10px}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{padding:18px 14px;border-radius:18px;background:linear-gradient(145deg,#fff0f6,#ffd0e2);color:#5a2344;min-height:120px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1.5;transform:rotate(var(--r));box-shadow:0 10px 25px #0002;animation:float 4s ease-in-out infinite}
+.note:nth-child(2n){animation-delay:-1.7s}
+.letter{font-size:1.08rem;line-height:1.9;text-align:left;color:#f8e8f1;white-space:pre-wrap;min-height:180px}
+.signature{color:#ffc0d9;text-align:right;margin-top:16px;font-style:italic}
+.footer{margin-top:40px;color:#d7bfd5;font-size:13px}
+.balloon{position:fixed;bottom:-140px;width:48px;height:62px;border-radius:50% 50% 48% 48%;z-index:1;opacity:.8;animation:rise linear forwards}
+.balloon:after{content:'';position:absolute;left:22px;bottom:-42px;height:44px;border-left:1px solid #ffffff80}
+.balloon:before{content:'';position:absolute;bottom:-5px;left:18px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid currentColor}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:6;pointer-events:none;animation:fall linear forwards}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+@keyframes flicker{to{transform:rotate(-8deg) scale(.88)}}
+@keyframes rise{to{transform:translateY(-125vh) translateX(var(--drift));opacity:.1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:.9}}
+@keyframes float{50%{transform:translateY(-8px) rotate(calc(var(--r)*-1))}}
+@media(max-width:480px){.timer{gap:6px}.timebox{padding:15px 2px;border-radius:13px}.unit{letter-spacing:1px;font-size:9px}.note-grid{grid-template-columns:1fr}.card{padding:22px 15px}.pin input{width:48px;height:56px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="gate">
+  <div class="gate-card">
+    <div class="heart">♥</div>
+    <div class="eyebrow">A little surprise</div>
+    <h1>Only for Anu</h1>
+    <p class="sub">A tiny secret is waiting for you.<br>Enter your special PIN to open it.</p>
+    <div class="pin" aria-label="Four digit password">
+      <input inputmode="numeric" maxlength="1" aria-label="PIN digit 1" autocomplete="one-time-code">
+      <input inputmode="numeric" maxlength="1" aria-label="PIN digit 2">
+      <input inputmode="numeric" maxlength="1" aria-label="PIN digit 3">
+      <input inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
+    </div>
+    <button class="primary" id="unlock">Unlock my surprise ♥</button>
+    <div id="error" aria-live="polite"></div>
+    <div class="gate-countdown">
+      <div class="eyebrow">Your birthday countdown</div>
+      <div class="timer" aria-live="off">
+        <div class="timebox"><span class="num" id="gateDays">00</span><span class="unit">DAYS</span></div>
+        <div class="timebox"><span class="num" id="gateHours">00</span><span class="unit">HOURS</span></div>
+        <div class="timebox"><span class="num" id="gateMinutes">00</span><span class="unit">MINUTES</span></div>
+        <div class="timebox"><span class="num" id="gateSeconds">00</span><span class="unit">SECONDS</span></div>
+      </div>
+      <div class="only">THE SURPRISE WILL OPEN WHEN THE COUNTDOWN ENDS ✨</div>
+    </div>
+  </div>
+</main>
+
+<section id="countdownScreen">
+  <div class="count-wrap">
+    <div class="eyebrow">A moment made just for you</div>
+    <h2>Something beautiful<br>is on its way, Anu</h2>
+    <p>Every second brings your special moment closer. 💗</p>
+    <div class="timer" aria-live="off">
+      <div class="timebox"><span class="num" id="days">00</span><span class="unit">DAYS</span></div>
+      <div class="timebox"><span class="num" id="hours">00</span><span class="unit">HOURS</span></div>
+      <div class="timebox"><span class="num" id="minutes">00</span><span class="unit">MINUTES</span></div>
+      <div class="timebox"><span class="num" id="seconds">00</span><span class="unit">SECONDS</span></div>
+    </div>
+    <div class="only">JUST THE COUNTDOWN. THE SURPRISE STAYS SECRET. ✨</div>
+  </div>
+</section>
+
+<section id="celebration">
+  <canvas id="fireworks"></canvas>
+  <div class="hero">
+    <div class="eyebrow">The wait is over</div>
+    <h2>Happy Birthday,<br>Anu! 💗</h2>
+    <p>Today, the whole sky celebrates you.</p>
+  </div>
+  <div class="section">
+    <div class="card">
+      <h3>A wish made with love</h3>
+      <p>May your days be full of laughter, your heart feel peaceful, and your dreams find their way to you. You deserve every beautiful thing life has to offer. ✨</p>
+    </div>
+    <div class="card">
+      <h3>Make a birthday wish 🎂</h3>
+      <div class="cake-area">
+        <div class="cake" aria-label="Birthday cake with a candle">
+          <div class="flame" id="flame"></div><div class="candle"></div>
+          <div class="cake-top"></div><div class="cake-body"></div><div class="icing"></div>
+        </div>
+      </div>
+      <p id="candleText">A little candle, a big wish. Ready?</p>
+      <button class="primary blow" id="blow">Blow the candle ✨</button>
+    </div>
+    <div class="card">
+      <h3>Little notes for you 💌</h3>
+      <div class="note-grid">
+        <div class="note" style="--r:-2deg">You make ordinary moments feel special. 💗</div>
+        <div class="note" style="--r:2deg">Keep smiling, keep dreaming, keep shining.</div>
+        <div class="note" style="--r:1deg">May happiness find you in the smallest things.</div>
+        <div class="note" style="--r:-1deg">Today and always, you deserve the sweetest days.</div>
+        <div class="note" style="--r:-2deg">Never forget how wonderfully unique you are. 🌷</div>
+        <div class="note" style="--r:2deg">A new year of memories, magic and possibilities!</div>
+      </div>
+    </div>
+    <div class="card" id="letterCard" style="display:none">
+      <h3>A letter from Vutu 💗</h3>
+      <div class="letter" id="letter"></div>
+      <div class="signature" id="signature"></div>
+    </div>
+  </div>
+  <div class="footer">Made with love, just for Anu · 25 December 💗</div>
+</section>
+<script>
+const PIN='2509';
+// India local time: 25 December 2026, 12:00 AM (midnight).
+const target=new Date('2026-12-25T00:00:00+05:30').getTime();
+const gate=document.getElementById('gate'), countScreen=document.getElementById('countdownScreen'), celebration=document.getElementById('celebration');
+const digits=[...document.querySelectorAll('.pin input')];
+digits.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i<3)digits[i+1].focus()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0)digits[i-1].focus();if(e.key==='Enter')unlock()})});
+document.getElementById('unlock').addEventListener('click',unlock);
+let unlocked=false;
+function unlock(){
+ const entered=digits.map(x=>x.value).join('');
+ if(entered!==PIN){document.getElementById('error').textContent='That PIN does not match. Try again 💗';digits.forEach(x=>x.value='');digits[0].focus();return}
+ unlocked=true;
+ document.querySelector('.gate-card .heart').style.display='none';
+ document.querySelector('.gate-card .eyebrow').style.display='none';
+ document.querySelector('.gate-card h1').textContent='Your surprise is waiting, Anu 💗';
+ document.querySelector('.gate-card .sub').textContent='Your secret countdown is still going…';
+ document.querySelector('.pin').style.display='none';
+ document.getElementById('unlock').style.display='none';
+ document.getElementById('error').textContent='';
+ if(Date.now()>=target){startCelebration()}
+}
+function updateCountdown(){
+ const left=Math.max(0,target-Date.now());
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ document.getElementById('gateDays').textContent=String(d).padStart(2,'0');
+ document.getElementById('gateHours').textContent=String(h).padStart(2,'0');
+ document.getElementById('gateMinutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('gateSeconds').textContent=String(s).padStart(2,'0');
+ if(left<=0 && unlocked){clearInterval(window.countTimer);gate.style.display='none';startCelebration()}
+}
+function makeStars(){for(let i=0;i<55;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';countScreen.appendChild(s)}}
+updateCountdown();
+window.countTimer=setInterval(updateCountdown,250);
+let celebrated=false;
+function startCelebration(){
+ if(celebrated)return;celebrated=true;countScreen.style.display='none';celebration.style.display='block';
+ launchFireworks();balloonParty();confettiParty();
+ setTimeout(()=>{document.getElementById('candleText').textContent='Close your eyes and make your birthday wish…';},1700);
+
+}
+function balloonParty(){
+ const colors=['#ff6fae','#ffd166','#a78bfa','#75d9d0','#ff9f7a','#f7a8d8'];
+ for(let i=0;i<28;i++)setTimeout(()=>{let b=document.createElement('div');b.className='balloon';b.style.left=Math.random()*100+'%';b.style.background=colors[i%colors.length];b.style.color=colors[i%colors.length];b.style.setProperty('--drift',(Math.random()*160-80)+'px');b.style.animationDuration=(9+Math.random()*8)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),18000)},i*180);
+}
+function confettiParty(){
+ const colors=['#ff6fae','#ffd166','#ffffff','#a78bfa','#72e6d2'];
+ for(let i=0;i<170;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=colors[i%colors.length];c.style.animationDuration=(3+Math.random()*4)+'s';c.style.animationDelay=Math.random()*2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),8000)}
+}
+function launchFireworks(){
+ const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let w,h,particles=[];
+ function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+ resize();window.addEventListener('resize',resize);
+ const palette=['#ff75b1','#ffd166','#ffffff','#b99aff','#7ce8d5'];
+ function burst(x,y){for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,sp=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*25,color:palette[Math.floor(Math.random()*palette.length)],r:1.5+Math.random()*2})}}
+ let launches=0;const launch=setInterval(()=>{burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.45));if(++launches>16)clearInterval(launch)},430);
+ function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/85);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(celebration.style.display!=='none')requestAnimationFrame(frame)}
+ frame();
+}
+document.getElementById('blow').addEventListener('click',()=>{
+ document.getElementById('flame').classList.add('out');
+ document.getElementById('candleText').textContent='Wish made! May it come true, Anu. 💗';
+ document.getElementById('blow').textContent='Wish sent into the universe ✨';
+ document.getElementById('blow').disabled=true;
+ const letterCard=document.getElementById('letterCard');
+ letterCard.style.display='block';
+ typeLetter();
+ letterCard.scrollIntoView({behavior:'smooth',block:'start'});
+});
+const letterText="Dear Anu,\n\nHappiest Birthday to you! 💗 Today is all about celebrating you — your smile, your kindness, your little ways of making moments brighter, and all the beautiful things that make you who you are. I hope this day reminds you how special you are and how much happiness you deserve.\n\nAs you begin another year of your life, I wish you endless reasons to smile, peaceful days, exciting new memories and the courage to chase every dream that lives in your heart. May the hard days become easier, may the good days become unforgettable, and may life surprise you with beautiful moments when you least expect them.\n\nI hope you never feel that you have to be perfect to be appreciated. You are wonderful just as you are. Keep being your cheerful, lovely self, keep believing in your dreams, and never stop discovering new reasons to be proud of yourself. Whenever life feels confusing, I hope you find the strength to move forward and remember that brighter days are always possible.\n\nThank you for being a precious part of so many moments. I hope this birthday brings you laughter that lasts, memories you will revisit with a smile, and little surprises that make your heart happy. May the year ahead be filled with love, good health, success, growth and everything you have quietly wished for.\n\nAnd one more thing, Anu — please keep that beautiful smile alive. The world is a little brighter with it. May you always be surrounded by people who respect you, understand you, encourage you and celebrate the person you are becoming.\n\nOnce again, happy birthday. Enjoy every second of your special day, make a lovely wish, and step into this new chapter with hope. You deserve a year as beautiful as the happiness you bring to others.\n\nWith lots of love and warm wishes,\nYour Vutu 💗";
+function typeLetter(){const out=document.getElementById('letter'),sig=document.getElementById('signature');let i=0;function tick(){if(i<letterText.length){out.textContent+=letterText.charAt(i++);setTimeout(tick,25)}else sig.textContent='— With love, Vutu 💗'}tick()}
+</script>
+</body>
+</html>
